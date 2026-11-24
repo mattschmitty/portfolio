@@ -5,6 +5,4 @@ title: Home
 
 ## About me
 
-[A sentence or two about what you study and what you like working on.] [One more
-sentence about what you are looking for: an internship, a research group, a team
-to build things with.]
+I am a sophomore studying mechanical engineering with a minor in operations research and management. As a member of Cornell's AutoBoat project team, I work on naval architecture and robotic integration for our autonomous, in-house manufactured boat. I am looking for internships that provide strong collaborative environements in aerospace and mechanical engineering.
