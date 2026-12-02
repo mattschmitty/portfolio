@@ -15,7 +15,9 @@ For MAE2020, we were tasked with designing a 12 meter bridge truss and selecting
 
 ## Executive Summary
 Task: optimize a 12 meter truss design, cross-sectional geometry, and material choice to accomodate given design requirements and minimize the total weight of the structure.
+
 Final Design: Pratt truss, 6061-T6 alumnimum, height = 3.0m, square tube cross-section with outer width = 15mm, wall thickness = 1.5mm
+
 Headline Results:
 - Factor of Safety = 2.565
 - Maximum Deflection = 24.7 mm
@@ -48,7 +50,9 @@ Assumptions:
 Drawing on previous high school bridge competition experience, I initally chose the Pratt truss layout.
 My first design & calculations to decide on materials and cross-section would use a 6-panel, 2.5m tall Pratt truss.
 - Middle of the range of heights
-- 6 panels leaves the vertical and diagonal members longer than the horizontal members --> we want tension members to be longer
+- 6 panels gives reasonable angles between verticals, horizontals, and diagonals.
+
+Note: Initial hand calculations were performed with h=2.5m, then generalized in the spreadsheet
 
 ![Initial Truss]({{ "/assets/images/initial-truss.png" | relative_url }})
 
@@ -62,7 +66,7 @@ Drawing an overall FBD allowed us to determine the reactions at the supports bef
 
 ![Initial FBD]({{ "/assets/images/overall-fbd.png" | relative_url }})
 
-Summing y-component forces yields A_y = L_y = 7.5 kN
+From symmetry, the two supports would have equal reacion forces. Summing y-component forces yields A_y = L_y = 7.5 kN
 
 ## Member-force Analysis: Method of Joints
 Given that the truss is symmetrical, the method of joints only had to be performed on half the truss; the other side would mirror.
@@ -77,7 +81,7 @@ Starting with joint A, the loads in each member due to the pedestrian load are:
 
 ![Member Forces]({{ "/assets/images/member-forces-ped.png" | relative_url }})
 
-## Material and cross-section selection justification with stress analysis
+## Material and Cross-Section Selection: Justification with Stress Analysis
 For choosing a material, I wanted to test steel vs. aluminum in order to weight the tradeoff between strength and density. Aluminum served as the slightly weaker but lighter option, steel as the stronger but heavier.
 
 Using constants from the textbook I compared:
@@ -88,11 +92,11 @@ To calculate the minimum cross-sectional area, both stress and deflection must b
 - Stress: $$ A_{\min,\sigma} = \frac{FS \cdot \lvert N \rvert_{\max}}{\sigma_y} $$
 - Deflection: Unit-load method (see below)
 
-After two iterations with steel and aluminum, aluminum was able to meet the factor of safety and deflection specifications at a much smaller mass (~1/2 the mass of the steel truss).
+After two iterations with steel and aluminum, aluminum was able to meet the factor of safety and deflection specifications at a much smaller mass (~1/2 the mass of the steel truss). Steel was limited by stress, where mass 
 
 Thus, further iterations would be designed around aluminum.
 
-For the intial cross-section, I chose square tubes with a set outer width and wall thickness, as it seemed like a common, easily obtainable material speakig practically.
+For the intial cross-section, I chose square tubes with a set outer width and wall thickness, as it seemed like a common, easily obtainable material speaking practically.
 
 ## Vertical deflection calculation
 The unit-load method follows the formula:
@@ -123,5 +127,58 @@ $$
 Now, we have two equations which govern the minimum cross-sectional area. Notably, steel was governed by stress and aluminum by deflection.
 
 ## Total structural mass calculation
+
+To calculate the total mass of the structure during iterations, I multiplied the total member length, density, and cross sectional area:
+
+$$
+m_{bridge} = \rho A L_{tot}
+$$
+
+This mass calculation was used during the first iterations to determine material choice.
+
+# Self-weight verification
+
+Once iterations became more precise, I integrated self-weight verification into the spreadsheet. Each member weighs: $$ W_{member} = \rho A L g $$, with weight split evenly between each pin it is connected to.
+
+The spreadsheet calculated the weight of each member, then uses those values to calculate the weight on each joint.
+
+With the weight on each joint, I recalculated the member forces due to only the self-weight on each pin (ignoring other loads), then superposed those results with the real load forces to verify my design.
+
 ## Comparison of design iterations
+As mentioned previously, after two iterations with steel and aluminum, aluminum was able to meet the factor of safety and deflection specifications at a much smaller mass (~1/2 the mass of the steel truss).
+
+To iterate over truss heights and cross-section geometries, I now needed to calculate factor of safety for each iteration:
+
+$$
+FS = \frac{\sigma_y A}{\lvert N \rvert_{\max}}
+$$
+
+for the given yield strengths, areas, and maximum member forces (tension or compression) of each trial.
+
+With a speadsheet that calculates the minimum cross-sectional area, deflection at point G, effects of self-weight, and factor of safety, I could now iterate over height and cross-sections and instantly see whether the design passed and if it decreased the mass of the bridge.
+
+For each iteration, truss height, cross section width, or cross section wall thickness could be adjusted and the spreadsheet would provide factor of safety, deflection, mass, and verify whether the bridge would pass the criteria. My sequence of iterations looked like this:
+
+![Iterations]({{ "/assets/images/iterations.png" | relative_url }})
+
+Initially, I swept through the range of heights and experiemented with smaller cross sections until the design became invalid: I noticed a trend where taller trusses generally allowed for lighter bridges, so I focused on optimizing cross section for bridges between 2.8m and 3.0m (max height) tall.
+
+After ~15 iterations, h=3.0m, w=15mm, and t=1.5mm provided the smallest possible bridge mass while still passing the factor of safety and deflection test.
+
+Notably, one design (h=2.9m, 20x20x1.1mm tube) passed the deflection test by 0.01mm and provided a very low mass. However, a 0.01mm margin of error in deflection is not practical, and differences in self-weight or load distribution in the real world would render this design invalid.
+
 ## Final design drawing and engineering recommendations
+
+Insert drawing here
+
+| Requirement | Limit | Final design | Margin |
+|---|---|---|---|
+| Factor of safety | ≥ 2.0 | 2.57 | +28% |
+| Midspan deflection (with self-weight) | ≤ 25 mm | 24.7 mm | 0.3 mm |
+| Total mass | minimize | 24.8632 kg | n/a |
+
+Recommendations:
+- buckling not checked (course scope), but would probably be the determining factor for these members, which are very thin and tall
+- real rounded corners of a tube (and other imperfections) slightly reduce the real area, so some margin is needed
+- 6061-T6 aluminum is weakened by welding, so bolted or gusset connections would be preferable
+- choosing different cross-sections for different members based on the forces they experience could save further weight
