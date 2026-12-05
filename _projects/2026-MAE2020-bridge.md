@@ -5,7 +5,7 @@ description: Design and optimization of a truss design given constraints
 technologies:
   - Google Sheets
   - Fusion360
-featured: true   # change to true to always show this project on your home page
+featured: true 
 image: /assets/images/truss-no-dim.png
 imagealt: Final Pratt truss design
 ---
@@ -17,7 +17,7 @@ For MAE2020, I was tasked with designing a 12 meter bridge truss and selecting a
 ## Executive Summary
 **Task:** optimize a 12 meter truss design, cross-sectional geometry, and material choice to accommodate given design requirements and minimize the total weight of the structure.
 
-**Final Design:** Pratt truss, 6061-T6 alumimum, height = 3.0m, square tube cross-section with outer width = 15mm, wall thickness = 1.5mm
+**Final Design:** Pratt truss, 6061-T6 aluminum, height = 3.0m, square tube cross-section with outer width = 15mm, wall thickness = 1.5mm
 
 **Headline Results:**
 - **Factor of Safety** = 2.565
@@ -64,16 +64,16 @@ Note: Initial hand calculations were performed with h=2.5m, then generalized in 
 ![Initial Truss]({{ "/assets/images/initial-truss.png" | relative_url }})
 
 Initial Plan: 
-- 1) find force in members and deflection without self-weight
-- 2) optimize material and cross-section to minimize weight
-- 3) verify design including self-weight
+(1.) find force in members and deflection without self-weight
+(2.) optimize material and cross-section to minimize weight
+(3.) verify design including self-weight
 
 ## Free-body Diagrams
 Drawing an overall FBD allowed me to determine the reactions at the supports before performing the method of joints: (ignoring weight)
 
 ![Initial FBD]({{ "/assets/images/overall-fbd.png" | relative_url }})
 
-From symmetry, the two supports would have equal reacion forces. Summing y-component forces yields $$A_{y}$$ = $$L_{y}$$ = 7.5 kN
+From symmetry, the two supports would have equal reaction forces. Summing y-component forces yields $$A_{y}$$ = $$L_{y}$$ = 7.5 kN
 
 ## Member-force Analysis: Method of Joints
 Given that the truss is symmetrical, the method of joints only had to be performed on half the truss; the other side would mirror.
@@ -101,7 +101,7 @@ To calculate the minimum cross-sectional area, both stress and deflection must b
 - Stress: $$ A_{\min,\sigma} = \frac{FS \cdot \lvert N \rvert_{\max}}{\sigma_y} $$
 - Deflection: Unit-load method (see below)
 
-After two iterations with steel and aluminum, aluminum was able to meet the factor of safety and deflection specifications at a much smaller mass (~1/2 the mass of the steel truss). Steel was limited by stress, where mass depends on density / yield strength, where steel is ~3x worse than aluminum. Aluminum was limited by deflection, where mass depends on density / E, where the two are essentially the same. Thats why aluminum comes out ~1/2 the mass (61.8kg vs 31.1kg).
+After two iterations with steel and aluminum, aluminum was able to meet the factor of safety and deflection specifications at a much smaller mass (~1/2 the mass of the steel truss). Steel was limited by stress, where mass depends on density / yield strength, where steel is ~3x worse than aluminum. Aluminum was limited by deflection, where mass depends on density / E, where the two are essentially the same. That's why aluminum comes out ~1/2 the mass (61.8kg vs 31.1kg).
 
 Thus, further iterations would be designed around aluminum.
 
@@ -158,7 +158,7 @@ The spreadsheet calculated the weight of each member, then uses those values to 
 With the weight on each joint, I recalculated the member forces due to only the self-weight on each pin (ignoring other loads), then superposed those results with the real load forces to verify my design.
 
 **Self-Weight Results:** (for final design)
-- For most iterations, self-weight increase member forces by ~1%
+- For most iterations, self-weight increases member forces by ~1%
 
 | Quantity | Pedestrian load only | With self-weight | Change |
 |---|---:|---:|---:|
@@ -185,11 +185,11 @@ With a spreadsheet that calculates the minimum cross-sectional area, deflection 
 
 ![Iterations]({{ "/assets/images/iterations.png" | relative_url }})
 
-**Height Optimization:** Initially, I swept through the range of heights and experiemented with smaller cross sections until the design became invalid: I noticed a trend where taller trusses generally allowed for lighter bridges, so I focused on optimizing cross section for bridges between 2.8m and 3.0m (max height) tall.
+**Height Optimization:** Initially, I swept through the range of heights and experimented with smaller cross sections until the design became invalid: I noticed a trend where taller trusses generally allowed for lighter bridges, so I focused on optimizing cross section for bridges between 2.8m and 3.0m (max height) tall.
 
 **Optimizing Height with Cross-Section:** After ~15 iterations, h=3.0m, w=15mm, and t=1.5mm provided the smallest possible bridge mass while still passing the factor of safety and deflection test.
 
-Notably, one design (h=2.9m, 20x20x1.1mm tube) passed the deflection test by 0.01mm. However, a 0.01mm margin of error in deflection is not practical, and manufacturing differences and corner radii reduce the real area or load distribution in the real world would render this design invalid.
+Notably, one design (h=2.9m, 20x20x1.1mm tube) passed the deflection test by 0.01mm. However, a 0.01mm margin of error in deflection is not practical; manufacturing tolerances and corner radii reduce the real cross-sectional area, which would push this design over the limit.
 
 ## Final Design Drawing & Recommendations
 
@@ -229,8 +229,8 @@ $$
 
 Future Considerations & Recommendations:
 - Final design has 0.3mm (1.2%) deflection margin, which seems acceptable under most conditions but might need to be move up a tube size in practice.
-- Buckling not checked (per instructor), but would probably be the determining factor for these members, which are very thin and tall
+- Not optimized for buckling (per instructor): For the end post (L = 3.61 m, I = 2491 mm⁴), Euler's formula gives P_cr ≈ 0.13 kN, against a 7.6 kN compressive load. That's about 57 times too weak.
 - Real rounded corners of a tube (and other imperfections) slightly reduce the real area, so some margin is needed
 - 6061-T6 aluminum is weakened by welding, so bolted or gusset connections would be preferable
 - Choosing different cross-sections for different members based on the forces they experience could save further weight
-- Include weight of deck weight and floor beams.
+- Include the weight of deck weight and floor beams.
