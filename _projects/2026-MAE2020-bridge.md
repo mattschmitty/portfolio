@@ -166,7 +166,7 @@ With the weight on each joint, I recalculated the member forces due to only the 
 | Max member force, AB (end post) | −7.512 kN (C) | −7.578 kN (C) | +0.9% |
 | Top chord force, DF | −7.500 kN (C) | −7.567 kN (C) | +0.9% |
 | Vertical FG | 0 (zero-force) | −0.0075 kN (C) | carries joint F's weight |
-| Factor of safety | 2.588 | 2.566 | −0.9% |
+| Factor of safety | 2.588 | 2.565 | −0.9% |
 | Midspan deflection, $$\delta_G$$ | 24.5 mm | 24.7 mm | +0.9% |
 
 ## Comparison of Design Iterations
@@ -189,21 +189,46 @@ With a spreadsheet that calculates the minimum cross-sectional area, deflection 
 
 **Optimizing Height with Cross-Section:** After ~15 iterations, h=3.0m, w=15mm, and t=1.5mm provided the smallest possible bridge mass while still passing the factor of safety and deflection test.
 
-Notably, one design (h=2.9m, 20x20x1.1mm tube) passed the deflection test by 0.01mm and provided a very low mass. However, a 0.01mm margin of error in deflection is not practical, and manufacturing differences and corner radii reduce the real area or load distribution in the real world would render this design invalid.
+Notably, one design (h=2.9m, 20x20x1.1mm tube) passed the deflection test by 0.01mm. However, a 0.01mm margin of error in deflection is not practical, and manufacturing differences and corner radii reduce the real area or load distribution in the real world would render this design invalid.
 
 ## Final Design Drawing & Recommendations
 
 6 panel Pratt Truss, height = 3.0 meters, 15x15x1.5mm square tube cross section, aluminum 6061-T6
 
+**Cross-sectional area** (15 × 15 mm square tube, 1.5 mm wall):
+
+$$
+A = w_o^2 - (w_o - 2t)^2 = (15\ \text{mm})^2 - (12\ \text{mm})^2 = 81\ \text{mm}^2 = 81 \times 10^{-6}\ \text{m}^2
+$$
+
+**Factor of safety** (governing member AB, with self-weight):
+
+$$
+FS = \frac{\sigma_y A}{\lvert N \rvert_{\max}} = \frac{(240\ \text{MPa})(81\ \text{mm}^2)}{7.578\ \text{kN}} = \frac{19.44\ \text{kN}}{7.578\ \text{kN}} = 2.565 \geq 2.0
+$$
+
+**Total structural mass** (both trusses, $$L_{tot} = 113.27\ \text{m}$$):
+
+$$
+m_{bridge} = \rho A L_{tot} = \left(2710\ \tfrac{\text{kg}}{\text{m}^3}\right)\left(81 \times 10^{-6}\ \text{m}^2\right)\left(113.27\ \text{m}\right) = 24.86\ \text{kg}
+$$
+
+**Midspan deflection** (unit-load method, with self-weight):
+
+$$
+\delta_G = \frac{\sum N\,n\,L}{A\,E} = \frac{140.28\ \text{kN}\cdot\text{m}}{\left(81 \times 10^{-6}\ \text{m}^2\right)\left(70 \times 10^{6}\ \tfrac{\text{kN}}{\text{m}^2}\right)} = 0.02474\ \text{m} = 24.7\ \text{mm} \leq 25\ \text{mm}
+$$
+
 ![Dimensioned Drawing]({{ "/assets/images/truss-dim.png" | relative_url }})
 
 | Requirement | Limit | Final design | Margin |
 |---|---|---|---|
-| Factor of safety | ≥ 2.0 | 2.57 | +28% |
+| Factor of safety | ≥ 2.0 | 2.565 | +28% |
 | Midspan deflection (with self-weight) | ≤ 25 mm | 24.7 mm | 0.3 mm |
-| Total mass | minimize | 24.8632 kg | n/a |
+| Total mass | minimize | 24.86 kg | n/a |
 
 Future Considerations & Recommendations:
+- Final design has 0.3mm (1.2%) deflection margin, which seems acceptable under most conditions but might need to be move up a tube size in practice.
 - Buckling not checked (per instructor), but would probably be the determining factor for these members, which are very thin and tall
 - Real rounded corners of a tube (and other imperfections) slightly reduce the real area, so some margin is needed
 - 6061-T6 aluminum is weakened by welding, so bolted or gusset connections would be preferable

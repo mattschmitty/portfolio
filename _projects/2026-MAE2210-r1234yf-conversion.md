@@ -13,7 +13,7 @@ imagealt: Vapor-compression refrigeration cycle schematic
 
 For MAE2210, I was tasked with redesigning an automobile air-conditioning system to use R-1234yf instead of R-134a, while providing the same evaporator cooling capacity at the same evaporator and condenser temperatures.
 
-[Assignment Details]({{ "/assets/MAE 2210 Porfolio_project draft.pdf" | relative_url }}) | [Hand Calculations]({{ "/assets/2210 Hand Calculations.pdf" | relative_url }}) | [Property Tables R1234yf]({{ "/assets/R1234yf_Property_Tables_MAE2210_Textbook_Format.xlsx" | relative_url }})
+[Assignment Details]({{ "/assets/MAE 2210 Portfolio_project draft.pdf" | relative_url }}) | [Hand Calculations]({{ "/assets/2210 Hand Calculations.pdf" | relative_url }}) | [Property Tables R1234yf]({{ "/assets/R1234yf_Property_Tables_MAE2210_Textbook_Format.xlsx" | relative_url }})
 
 ## Executive Summary
 **Task:** determine the operating conditions and performance of an R-1234yf replacement system, and compare them to a supplied R-134a baseline to see what changes when only the refrigerant is changed.
@@ -116,8 +116,8 @@ $$
 | State | Description | P (bar abs) | T (°C) | h (kJ/kg) | s (kJ/kg·K) | v (m³/kg) |
 |---|---|---:|---:|---:|---:|---:|
 | 1 | Saturated vapor, compressor inlet | 3.73 | 5 | 366.52 | 1.5987 | 0.0482 |
-| 2s | Isentropic compressor outlet, saturated liquid-vapor mixture ($$x_{2s}$$ = 0.972) | 13.02 | – | 388.56 | 1.5987 | |
-| 2 | Actual compressor outlet | 13.02 | – | 395.91 | | |
+| 2s | Isentropic compressor outlet, saturated liquid-vapor mixture ($$x_{2s}$$ = 0.972) | 13.02 | 50 | 388.56 | 1.5987 | |
+| 2 | Actual compressor outlet | 13.02 | >50 | 395.91 | | |
 | 3 | Saturated liquid, condenser outlet | 13.02 | 50 | 269.85 | | |
 | 4 | Expansion-valve outlet, two-phase mixture ($$x_4$$ = 0.396) | 3.73 | 5 | 269.85 | | |
 
@@ -240,7 +240,7 @@ So $$P_1 = P_4$$ increases by 0.104 bar (2.87% increase), and $$P_2 = P_3$$ decr
 | Compressor pressure ratio | 3.64 | 3.491 | -4.10% |
 | Refrigeration effect (kJ/kg) | 129.20 | 96.67 | -25.2% |
 | Refrigerant mass flow rate (kg/s) | 0.05031 | 0.0672 | +33.6% |
-| Compressor discharge enthalpy (kJ/kg) | 286.22 | 395.91 | +38.3% |
+| Compressor discharge enthalpy (kJ/kg) | 286.22 | 395.91 | |
 | Compressor power (kW) | 1.79 | 1.976 | +10.4% |
 | Cooling COP | 3.63 | 3.29 | −9.37% |
 | Condenser heat rejection (kW) | 8.29 | 8.476 | +2.24% |
@@ -248,12 +248,9 @@ So $$P_1 = P_4$$ increases by 0.104 bar (2.87% increase), and $$P_2 = P_3$$ decr
 
 ## Engineering Discussion
 
-Various changes need to made to the system to accomodate the new R-1234yf refrigerant.
+Various changes need tobe made to the system to accomodate the new R-1234yf refrigerant.
 - Expansion valve: mass flow is higher and the pressure drop from state 3 to state 4 is smaller, so the expansion valve would need resizing/retuning.
 - Compressor: needs about 15% more displacement (1.145x), and requires about 10% more power to run.
-- Condensor: has to reject 2.24% more heat (8.476 vs 8.29 kW) at the same 50 °C. That calls for a slightly bigger condenser or more airflow over it. If neither is added, the condensing temperature rises, which is held constant for this analysis.
+- Condense[text](2026-MAE2210-r1234yf-conversion.md)r: has to reject 2.24% more heat (8.476 vs 8.29 kW) at the same 50 °C. That calls for a slightly bigger condenser or more airflow over it. If neither is added, the condensing temperature rises, which is held constant for this analysis.
 - Refrigerant lines and heat exchangers: The mass flow is 33.6% higher, and the suction-side volume flow is 14.5% higher. In a real system, higher flow through the same tubes would mean bigger pressure drops; line sizes and the evaporator's internal flow passages may need to change.
 
-## Limitations & Recommendations
-
-<!-- TODO -->
