@@ -237,19 +237,22 @@ So $$P_1 = P_4$$ increases by 0.104 bar (2.87% increase), and $$P_2 = P_3$$ decr
 |---|---:|---:|---:|
 | Evaporator pressure (bar absolute) | 3.626 | 3.73 | +2.87% |
 | Condenser pressure (bar absolute) | 13.189 | 13.02 | −1.28% |
-| Compressor pressure ratio | 3.64 | 3.491 | |
-| Refrigeration effect (kJ/kg) | 129.20 | 96.67 | |
+| Compressor pressure ratio | 3.64 | 3.491 | -4.10% |
+| Refrigeration effect (kJ/kg) | 129.20 | 96.67 | -25.2% |
 | Refrigerant mass flow rate (kg/s) | 0.05031 | 0.0672 | +33.6% |
-| Compressor discharge enthalpy (kJ/kg) | 286.22 | 395.91 | |
+| Compressor discharge enthalpy (kJ/kg) | 286.22 | 395.91 | +38.3% |
 | Compressor power (kW) | 1.79 | 1.976 | +10.4% |
 | Cooling COP | 3.63 | 3.29 | −9.37% |
 | Condenser heat rejection (kW) | 8.29 | 8.476 | +2.24% |
 | Compressor inlet volume flow (m³/s) | 0.00283 | 0.00324 | +14.5% |
-| Required compressor displacement ratio, $$V_{d,yf}/V_{d,134a}$$ | 1 | 1.145 | |
 
 ## Engineering Discussion
 
-<!-- TODO: Why changing refrigerant may require changes to the compressor and expansion valve even when cooling capacity and evaporator temperature are unchanged (Part D, question 8). -->
+Various changes need to made to the system to accomodate the new R-1234yf refrigerant.
+- Expansion valve: mass flow is higher and the pressure drop from state 3 to state 4 is smaller, so the expansion valve would need resizing/retuning.
+- Compressor: needs about 15% more displacement (1.145x), and requires about 10% more power to run.
+- Condensor: has to reject 2.24% more heat (8.476 vs 8.29 kW) at the same 50 °C. That calls for a slightly bigger condenser or more airflow over it. If neither is added, the condensing temperature rises, which is held constant for this analysis.
+- Refrigerant lines and heat exchangers: The mass flow is 33.6% higher, and the suction-side volume flow is 14.5% higher. In a real system, higher flow through the same tubes would mean bigger pressure drops; line sizes and the evaporator's internal flow passages may need to change.
 
 ## Limitations & Recommendations
 
