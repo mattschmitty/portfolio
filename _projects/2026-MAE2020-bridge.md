@@ -64,9 +64,9 @@ Note: Initial hand calculations were performed with h=2.5m, then generalized in 
 ![Initial Truss]({{ "/assets/images/initial-truss.png" | relative_url }})
 
 Initial Plan: 
-(1.) find force in members and deflection without self-weight
-(2.) optimize material and cross-section to minimize weight
-(3.) verify design including self-weight
+1. find force in members and deflection without self-weight
+2. optimize material and cross-section to minimize weight
+3. verify design including self-weight
 
 ## Free-body Diagrams
 Drawing an overall FBD allowed me to determine the reactions at the supports before performing the method of joints: (ignoring weight)
@@ -194,6 +194,10 @@ Notably, one design (h=2.9m, 20x20x1.1mm tube) passed the deflection test by 0.0
 ## Final Design Drawing & Recommendations
 
 6 panel Pratt Truss, height = 3.0 meters, 15x15x1.5mm square tube cross section, aluminum 6061-T6
+
+**Final Member Force Analysis**
+
+![Final MFA]({{ "/assets/images/final-member-forces.png" | relative_url }})
 
 **Cross-sectional area** (15 × 15 mm square tube, 1.5 mm wall):
 
