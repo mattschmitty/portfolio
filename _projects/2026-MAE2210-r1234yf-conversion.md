@@ -45,7 +45,7 @@ Assumptions (both refrigerants):
 
 ## Part A: R-1234yf Operating Pressures
 
-From the R-1234yf saturated-temperature table:
+From the R-1234yf saturated-temperature table: (no interpolation needed)
 
 $$
 P_1 = P_4 = P_{sat}(5^\circ\text{C}) = 3.73\ \text{bar}
@@ -60,6 +60,8 @@ The compressor pressure ratio is:
 $$
 r_p = \frac{P_2}{P_1} = \frac{13.02\ \text{bar}}{3.73\ \text{bar}} = 3.491
 $$
+
+Note: this is about 4.1% lower than the 3.64 pressure ratio of R134a.
 
 ## Part B: Thermodynamic States
 
@@ -117,7 +119,7 @@ $$
 |---|---|---:|---:|---:|---:|---:|
 | 1 | Saturated vapor, compressor inlet | 3.73 | 5 | 366.52 | 1.5987 | 0.0482 |
 | 2s | Isentropic compressor outlet, saturated liquid-vapor mixture ($$x_{2s}$$ = 0.972) | 13.02 | 50 | 388.56 | 1.5987 | |
-| 2 | Actual compressor outlet | 13.02 | >50 | 395.91 | | |
+| 2 | Actual compressor outlet(Superheated Vap.) | 13.02 | >50 | 395.91 | | |
 | 3 | Saturated liquid, condenser outlet | 13.02 | 50 | 269.85 | | |
 | 4 | Expansion-valve outlet, two-phase mixture ($$x_4$$ = 0.396) | 3.73 | 5 | 269.85 | | |
 
@@ -248,8 +250,8 @@ So $$P_1 = P_4$$ increases by 0.104 bar (2.87% increase), and $$P_2 = P_3$$ decr
 
 ## Engineering Discussion
 
-Various changes need tobe made to the system to accomodate the new R-1234yf refrigerant.
-- Expansion valve: mass flow is higher and the pressure drop from state 3 to state 4 is smaller, so the expansion valve would need resizing/retuning.
+Various changes need to be made to the system to accomodate the new R-1234yf refrigerant.
+- Expansion valve: mass flow is higher and the pressure drop from state 3 to state 4 is smaller, so the expansion valve would need resizing/retuning to accomodate the larger mass flow.
 - Compressor: needs about 15% more displacement (1.145x), and requires about 10% more power to run.
 - Condenser: has to reject 2.24% more heat (8.476 vs 8.29 kW) at the same 50 °C. That calls for a slightly bigger condenser or more airflow over it. If neither is added, the condensing temperature rises, which is held constant for this analysis.
 - Refrigerant lines and heat exchangers: The mass flow is 33.6% higher, and the suction-side volume flow is 14.5% higher. In a real system, higher flow through the same tubes would mean bigger pressure drops; line sizes and the evaporator's internal flow passages may need to change.

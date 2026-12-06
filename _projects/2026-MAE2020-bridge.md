@@ -22,7 +22,7 @@ For MAE2020, I was tasked with designing a 12 meter bridge truss and selecting a
 **Headline Results:**
 - **Factor of Safety** = 2.565
 - **Midspan Deflection** = 24.7 mm
-- **Bridge Mass** = 24.8632 kg
+- **Bridge Mass** = 24.86 kg
 
 Calculations and iterations are outlined in this Google Sheet:
 
@@ -79,6 +79,7 @@ From symmetry, the two supports would have equal reaction forces. Summing y-comp
 Given that the truss is symmetrical, the method of joints only had to be performed on half the truss; the other side would mirror.
 
 Each joint experiences the load from half a panel on each side:
+- Distributed Load: w = $$15kN/12m$$
 - Interior joints: load = w * 2m = 2.5 kN
 - End joints: load = w * 1m = 1.25 kN
 
@@ -105,7 +106,7 @@ After two iterations with steel and aluminum, aluminum was able to meet the fact
 
 Thus, further iterations would be designed around aluminum.
 
-For the initial cross-section, I chose square tubes with a set outer width and wall thickness, as it seemed like a common, easily obtainable material speaking practically.
+For the initial cross-section, I chose square tubes with a set outer width and wall thickness, as it seemed like a common, easily obtainable stock shape.
 
 ## Vertical Deflection Calculation: Unit-Load Method
 By symmetry, the maximum deflection on the truss will occur at point G. The unit-load method follows the formula:
@@ -123,7 +124,7 @@ where:
 
 Note: since I only did method of joints on half the truss, I had to double the contribution of every member (except for FG, which is not mirrored on the other side)
 
-Tabulating the unit-load forces give the numerator of the formula:
+Tabulating the unit-load forces gives the numerator of the formula:
 
 ![Unit-Load Table]({{ "/assets/images/unit-load-table.png" | relative_url }})
 
@@ -145,7 +146,7 @@ $$
 m_{bridge} = \rho A L_{tot}
 $$
 
-Note: $$L_{tot}$$ calculated the total length of both trusses
+Note: $$L_{tot}$$ is the total length of both trusses
 
 This mass calculation was used during the first iterations to determine material choice.
 
@@ -153,7 +154,7 @@ This mass calculation was used during the first iterations to determine material
 
 Once iterations became more precise, I integrated self-weight verification into the spreadsheet. Each member weighs: $$ W_{member} = \rho A L g $$, with weight split evenly between each pin it is connected to. The self-weight case had separate reaction forces at A and L, too.
 
-The spreadsheet calculated the weight of each member, then uses those values to calculate the weight on each joint.
+The spreadsheet calculates the weight of each member, then uses those values to calculate the weight on each joint.
 
 With the weight on each joint, I recalculated the member forces due to only the self-weight on each pin (ignoring other loads), then superposed those results with the real load forces to verify my design.
 
@@ -232,9 +233,9 @@ $$
 | Total mass | minimize | 24.86 kg | n/a |
 
 Future Considerations & Recommendations:
-- Final design has 0.3mm (1.2%) deflection margin, which seems acceptable under most conditions but might need to be move up a tube size in practice.
-- Not optimized for buckling (per instructor): For the end post (L = 3.61 m, I = 2491 mm⁴), Euler's formula gives P_cr ≈ 0.13 kN, against a 7.6 kN compressive load. That's about 57 times too weak.
+- Final design has 0.26mm (~1%) deflection margin, which seems acceptable under most conditions but might need to move up a tube size in practice.
+- Buckling not checked (per instructor): For the end post (L = 3.61 m, I = 2491 mm⁴), Euler's formula gives P_cr ≈ 0.13 kN, against a 7.6 kN compressive load. That's about 57 times too weak.
 - Real rounded corners of a tube (and other imperfections) slightly reduce the real area, so some margin is needed
 - 6061-T6 aluminum is weakened by welding, so bolted or gusset connections would be preferable
 - Choosing different cross-sections for different members based on the forces they experience could save further weight
-- Include the weight of deck weight and floor beams.
+- Include the weight of deck and floor beams.
