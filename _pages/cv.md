@@ -31,14 +31,6 @@ Sophomore studying mechanical and aerospace engineering and operations research.
 
 ---
 
-## Projects
-- **Project title**:  
-  *One line about what it was*  
-  - What you did  
-  - What came of it  
-
----
-
 ## Work Experience
 -**Cornell AutoBoat Project Team, Mechanical Engineer | 2025-Present**
   - Member of a ~10-person mechanical subteam within a ~50-person cross-functional team (mechanical, electrical, software) designing and building an autonomous surface vessel for the international RoboBoat competition over 2-year design cycles.
