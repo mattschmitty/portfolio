@@ -3,7 +3,7 @@ layout: cv
 title: CV
 permalink: /cv/
 ---
-# Resume
+# Curriculumm Vitae
 
 [Download my Resume]({{ "/assets/CV.pdf" | relative_url }}) in PDF format.
 
@@ -24,8 +24,8 @@ Sophomore studying mechanical and aerospace engineering and operations research.
 ---
 
 ## Skills
-- **Software:** Autodesk Fusion 360, SolidWorks,
-- **Programming:** Python, Java SQL  
+- **Software:** Autodesk Fusion, SolidWorks
+- **Programming:** Python, Java SQL, Excel
 - **Tools:** 3D printing, composites layup, photolithography, microscopy (AFM, SEM, STM), woodworking/hand tools
 - **Language:** French, limited working proficiency (Illinois State Seal of Biliteracy)
 
